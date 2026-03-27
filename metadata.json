@@ -1,0 +1,9 @@
+{
+  "name": "M-K Riders Digital Hub",
+  "description": "A modern, professional digital platform for the M-K Riders club, featuring member management, financial tracking, and activity planning.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

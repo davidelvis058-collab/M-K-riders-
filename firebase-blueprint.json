@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores member profile information and roles.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique user ID from Firebase Auth." },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string", "format": "uri" },
+        "role": { "type": "string", "enum": ["admin", "member", "leader", "guest"] },
+        "isApproved": { "type": "boolean" },
+        "joinedAt": { "type": "string", "format": "date-time" },
+        "phone": { "type": "string" },
+        "idNumber": { "type": "string" },
+        "bikeType": { "type": "string" }
+      },
+      "required": ["uid", "email", "role", "isApproved"]
+    },
+    "Contribution": {
+      "title": "Contribution",
+      "description": "Records of member financial contributions.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "amount": { "type": "number" },
+        "date": { "type": "string", "format": "date-time" },
+        "type": { "type": "string", "enum": ["monthly", "special", "event"] },
+        "description": { "type": "string" }
+      },
+      "required": ["uid", "amount", "date", "type"]
+    },
+    "Activity": {
+      "title": "Activity",
+      "description": "Club events and rides.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "location": { "type": "string" },
+        "imageUrl": { "type": "string", "format": "uri" },
+        "participants": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["title", "date", "location"]
+    },
+    "FinanceRecord": {
+      "title": "Finance Record",
+      "description": "General club income and expenses.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["income", "expense"] },
+        "amount": { "type": "number" },
+        "category": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "description": { "type": "string" }
+      },
+      "required": ["type", "amount", "category", "date"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "UserProfile",
+      "description": "Collection of user profiles."
+    },
+    "/contributions/{id}": {
+      "schema": "Contribution",
+      "description": "Collection of financial contributions."
+    },
+    "/activities/{id}": {
+      "schema": "Activity",
+      "description": "Collection of club activities."
+    },
+    "/finances/{id}": {
+      "schema": "FinanceRecord",
+      "description": "Collection of general financial records."
+    }
+  }
+}
